@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Invoices — Ledgerly</title><meta name="description" content="Ledgerly invoices: create with line items, VAT and discounts; track draft, sent, overdue and paid.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body data-page="invoices"><div class="app">
+<aside class="sidebar">
+<a class="logo" href="index.html"><span class="mark">L</span>Ledger<span>ly</span></a>
+<div class="biz"><b data-biz-name>Your business</b><span data-owner-name></span><br><span data-plan-name></span></div>
+<a class="side-link" href="dashboard.html" data-nav="dashboard"><span>▦</span>Dashboard</a><a class="side-link" href="invoices.html" data-nav="invoices"><span>🧾</span>Invoices</a><a class="side-link" href="customers.html" data-nav="customers"><span>👥</span>Customers</a><a class="side-link" href="expenses.html" data-nav="expenses"><span>💸</span>Expenses</a><a class="side-link" href="reports.html" data-nav="reports"><span>📊</span>Reports</a><a class="side-link" href="settings.html" data-nav="settings"><span>⚙</span>Settings</a>
+<div class="side-foot">
+<a class="side-link" href="index.html"><span>⌂</span>Back to website</a>
+<button class="iconbtn" data-theme-btn>☾ Dark</button>
+<button class="iconbtn" data-logout>Sign out</button>
+</div></aside>
+<main class="main">
+<div class="main-head"><div><p class="eyebrow">Invoices</p><h1>Invoices</h1></div>
+<button class="btn btn-primary" id="newInvoiceBtn">+ New invoice</button></div>
+<div class="chips" id="invSummary"></div>
+<div class="toolbar">
+<div class="grow"><input type="search" id="invSearch" aria-label="Search invoices by number or customer"></div>
+<select id="invStatus" aria-label="Filter by status"><option value="">All statuses</option>
+<option value="draft">Draft</option><option value="sent">Sent</option><option value="overdue">Overdue</option>
+<option value="paid">Paid</option><option value="void">Void</option></select>
+<select id="invSort" aria-label="Sort invoices"><option value="newest">Newest first</option>
+<option value="oldest">Oldest first</option><option value="due">Due date</option>
+<option value="amount-desc">Amount: high to low</option><option value="amount-asc">Amount: low to high</option></select>
+</div>
+<div class="table-scroll"><table><thead><tr><th>Invoice</th><th>Customer</th><th>Issued</th><th>Due</th>
+<th>Status</th><th class="r">Total</th><th class="r">Actions</th></tr></thead>
+<tbody id="invRows"></tbody></table></div>
+
+<div class="modal-back" id="builderModal"><div class="modal wide">
+<div class="modal-head"><h3 id="builderTitle">New invoice</h3>
+<button class="x-btn" data-close="builderModal" aria-label="Close">✕</button></div>
+<div class="form-grid">
+<div class="field"><label for="bCustomer">Customer</label><select id="bCustomer"></select></div>
+<div class="form-grid">
+<div class="field"><label for="bIssue">Issue date</label><input id="bIssue" type="date"></div>
+<div class="field"><label for="bDue">Due date</label><input id="bDue" type="date"></div>
+</div></div>
+<div id="bItems"></div>
+<button type="button" class="btn btn-ghost btn-sm" id="addItemBtn">+ Add item</button>
+<div class="form-grid" style="margin-top:16px">
+<div class="field"><label for="bVat">VAT (%)</label><input id="bVat" type="number" min="0" max="100" step="any"></div>
+<div class="field"><label for="bDiscount">Discount (৳)</label><input id="bDiscount" type="number" min="0" step="any"></div>
+</div>
+<div class="field"><label for="bNotes">Notes on invoice</label><textarea id="bNotes" rows="2"></textarea></div>
+<div class="totals-box" id="bTotals"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+<button class="btn btn-ghost" id="saveDraftBtn">Save as draft</button>
+<button class="btn btn-primary" id="saveSendBtn">Save &amp; send invoice</button>
+<button class="btn btn-ghost" data-close="builderModal">Cancel</button></div>
+</div></div>
+
+<div class="modal-back" id="previewModal"><div class="modal wide">
+<div class="modal-head no-print"><h3>Invoice preview</h3>
+<button class="x-btn" data-close="previewModal" aria-label="Close">✕</button></div>
+<div id="printArea"></div>
+<div class="no-print" style="display:flex;gap:10px;margin-top:18px">
+<button class="btn btn-primary" id="printBtn">Print / save as PDF</button>
+<button class="btn btn-ghost" data-close="previewModal">Close</button></div>
+</div></div>
+</main></div>
+<script src="app.js"></script><script src="app-pages.js"></script></body></html>

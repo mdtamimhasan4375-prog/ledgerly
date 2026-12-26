@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Settings — Ledgerly</title><meta name="description" content="Ledgerly settings: business profile, plan, password, backup export and workspace reset.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body data-page="settings"><div class="app">
+<aside class="sidebar">
+<a class="logo" href="index.html"><span class="mark">L</span>Ledger<span>ly</span></a>
+<div class="biz"><b data-biz-name>Your business</b><span data-owner-name></span><br><span data-plan-name></span></div>
+<a class="side-link" href="dashboard.html" data-nav="dashboard"><span>▦</span>Dashboard</a><a class="side-link" href="invoices.html" data-nav="invoices"><span>🧾</span>Invoices</a><a class="side-link" href="customers.html" data-nav="customers"><span>👥</span>Customers</a><a class="side-link" href="expenses.html" data-nav="expenses"><span>💸</span>Expenses</a><a class="side-link" href="reports.html" data-nav="reports"><span>📊</span>Reports</a><a class="side-link" href="settings.html" data-nav="settings"><span>⚙</span>Settings</a>
+<div class="side-foot">
+<a class="side-link" href="index.html"><span>⌂</span>Back to website</a>
+<button class="iconbtn" data-theme-btn>☾ Dark</button>
+<button class="iconbtn" data-logout>Sign out</button>
+</div></aside>
+<main class="main">
+<div class="main-head"><div><p class="eyebrow">Settings</p><h1>Workspace settings</h1></div></div>
+<div class="cols"><div>
+<div class="panel"><h3>Business profile</h3>
+<form id="profileForm" novalidate>
+<div class="form-grid">
+<div class="field"><label for="sBiz">Business name</label><input id="sBiz"></div>
+<div class="field"><label for="sOwner">Owner name</label><input id="sOwner"></div>
+</div>
+<div class="form-grid">
+<div class="field"><label for="sEmail">Account email</label><input id="sEmail" type="email" disabled></div>
+<div class="field"><label for="sType">Business type</label><select id="sType">
+<option>Retail / trading</option><option>Wholesale</option><option>Manufacturing</option>
+<option>Services</option><option>Restaurant / hospitality</option><option>Agro / food processing</option>
+<option>Freelance / agency</option><option>Other</option></select></div>
+</div>
+<div class="field"><label for="sOpening">Opening cash balance (৳)</label><input id="sOpening" type="number" min="0" step="any">
+<p class="small muted">Cash your business held when you started these books. Dashboard cash builds from here.</p></div>
+<button class="btn btn-primary" type="submit">Save profile</button>
+</form></div>
+<div class="panel"><h3>Change password</h3>
+<form id="pwForm" novalidate>
+<div class="field"><label for="pwCurrent">Current password</label><input id="pwCurrent" type="password" autocomplete="current-password"></div>
+<div class="form-grid">
+<div class="field"><label for="pwNew">New password (8+ characters)</label><input id="pwNew" type="password" autocomplete="new-password"></div>
+<div class="field"><label for="pwNew2">Repeat new password</label><input id="pwNew2" type="password" autocomplete="new-password"></div>
+</div>
+<button class="btn btn-navy" type="submit">Change password</button>
+</form></div>
+</div><div>
+<div class="panel"><h3>Your plan</h3><p id="currentPlan"></p>
+<p style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
+<button class="btn btn-sm" data-set-plan="starter">Starter</button>
+<button class="btn btn-sm" data-set-plan="growth">Growth</button>
+<button class="btn btn-sm" data-set-plan="pro">Pro</button></p>
+<p class="small muted">Starter ৳499 · Growth ৳999 · Pro ৳1,999 per month. <a href="pricing.html">Compare plans</a></p></div>
+<div class="panel"><h3>Backup &amp; reset</h3>
+<p class="muted">Download a complete backup of your customers, invoices and expenses, or reset the workspace to a fresh set of books.</p>
+<p style="display:flex;gap:10px;flex-wrap:wrap">
+<button class="btn btn-ghost" id="exportBtn">Download backup</button>
+<button class="btn btn-danger" id="resetBtn">Reset workspace data</button></p></div>
+<div class="panel"><h3>Appearance</h3>
+<p class="muted">Ledger paper by day, ink navy by night. Your choice is remembered on this device.</p>
+<button class="iconbtn" data-theme-btn>☾ Dark</button></div>
+</div></div>
+</main></div>
+<script src="app.js"></script><script src="app-pages.js"></script></body></html>

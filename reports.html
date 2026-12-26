@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reports — Ledgerly</title><meta name="description" content="Ledgerly reports: profit and loss, cash flow by month, expense breakdown, top customers and CSV export.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body data-page="reports"><div class="app">
+<aside class="sidebar">
+<a class="logo" href="index.html"><span class="mark">L</span>Ledger<span>ly</span></a>
+<div class="biz"><b data-biz-name>Your business</b><span data-owner-name></span><br><span data-plan-name></span></div>
+<a class="side-link" href="dashboard.html" data-nav="dashboard"><span>▦</span>Dashboard</a><a class="side-link" href="invoices.html" data-nav="invoices"><span>🧾</span>Invoices</a><a class="side-link" href="customers.html" data-nav="customers"><span>👥</span>Customers</a><a class="side-link" href="expenses.html" data-nav="expenses"><span>💸</span>Expenses</a><a class="side-link" href="reports.html" data-nav="reports"><span>📊</span>Reports</a><a class="side-link" href="settings.html" data-nav="settings"><span>⚙</span>Settings</a>
+<div class="side-foot">
+<a class="side-link" href="index.html"><span>⌂</span>Back to website</a>
+<button class="iconbtn" data-theme-btn>☾ Dark</button>
+<button class="iconbtn" data-logout>Sign out</button>
+</div></aside>
+<main class="main">
+<div class="main-head"><div><p class="eyebrow">Reports</p><h1>Reports</h1></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<select id="periodSel" aria-label="Report period" style="width:auto">
+<option value="month">This month</option><option value="quarter">Last 3 months</option>
+<option value="half" selected>Last 6 months</option><option value="year">This year</option>
+<option value="all">All time</option></select>
+<button class="btn btn-ghost" id="csvPlBtn">Export P&amp;L CSV</button>
+<button class="btn btn-primary" id="csvTxBtn">Export transactions CSV</button></div></div>
+<div class="cols"><div>
+<div class="panel"><div class="panel-head"><h3>Cash flow by month</h3>
+<div class="legend"><span><i style="background:var(--emerald)"></i>Cash in (collected)</span>
+<span><i style="background:var(--navy2)"></i>Cash out (paid)</span></div></div>
+<div id="cashChart"></div></div>
+<div class="panel"><div class="panel-head"><h3>Expenses by category</h3></div>
+<div id="catBreakdown"></div></div>
+</div><div>
+<div class="panel"><div class="panel-head"><h3>Profit &amp; loss</h3></div><div id="plBox"></div></div>
+<div class="panel"><div class="panel-head"><h3>Top customers by revenue</h3></div>
+<div id="topCustomers"></div></div>
+<div class="panel"><h3>For your bank or CA</h3>
+<p class="muted">Export the profit &amp; loss or the full transaction list as CSV — dated, categorised and ready to attach to a loan file or VAT return.</p>
+<p><a class="btn btn-ghost btn-sm" href="invoices.html">Review invoices</a>
+<a class="btn btn-ghost btn-sm" href="expenses.html">Review expenses</a></p></div>
+</div></div>
+</main></div>
+<script src="app.js"></script><script src="app-pages.js"></script></body></html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Expenses — Ledgerly</title><meta name="description" content="Ledgerly expenses: record costs by category, track bills to pay and category totals.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body data-page="expenses"><div class="app">
+<aside class="sidebar">
+<a class="logo" href="index.html"><span class="mark">L</span>Ledger<span>ly</span></a>
+<div class="biz"><b data-biz-name>Your business</b><span data-owner-name></span><br><span data-plan-name></span></div>
+<a class="side-link" href="dashboard.html" data-nav="dashboard"><span>▦</span>Dashboard</a><a class="side-link" href="invoices.html" data-nav="invoices"><span>🧾</span>Invoices</a><a class="side-link" href="customers.html" data-nav="customers"><span>👥</span>Customers</a><a class="side-link" href="expenses.html" data-nav="expenses"><span>💸</span>Expenses</a><a class="side-link" href="reports.html" data-nav="reports"><span>📊</span>Reports</a><a class="side-link" href="settings.html" data-nav="settings"><span>⚙</span>Settings</a>
+<div class="side-foot">
+<a class="side-link" href="index.html"><span>⌂</span>Back to website</a>
+<button class="iconbtn" data-theme-btn>☾ Dark</button>
+<button class="iconbtn" data-logout>Sign out</button>
+</div></aside>
+<main class="main">
+<div class="main-head"><div><p class="eyebrow">Expenses</p><h1>Expenses</h1></div>
+<button class="btn btn-primary" id="addExpBtn">+ Record expense</button></div>
+<div class="chips" id="expSummary"></div>
+<div class="toolbar">
+<div class="grow"><input type="search" id="expSearch" aria-label="Search expenses"></div>
+<select id="expCat" aria-label="Filter by category"></select>
+<select id="expStatus" aria-label="Filter by payment status"><option value="">Paid and to-pay</option>
+<option value="paid">Paid</option><option value="unpaid">To pay</option></select>
+<select id="expSort" aria-label="Sort expenses"><option value="newest">Newest first</option>
+<option value="oldest">Oldest first</option><option value="amount-desc">Amount: high to low</option>
+<option value="amount-asc">Amount: low to high</option></select>
+</div>
+<div class="table-scroll"><table><thead><tr><th>Expense</th><th>Category</th><th>Date</th>
+<th>Status</th><th class="r">Amount</th><th class="r">Actions</th></tr></thead>
+<tbody id="expRows"></tbody></table></div>
+
+<div class="modal-back" id="expModal"><div class="modal">
+<div class="modal-head"><h3 id="expModalTitle">Record expense</h3>
+<button class="x-btn" data-close="expModal" aria-label="Close">✕</button></div>
+<form id="expForm" novalidate>
+<div class="field"><label for="xTitle">What was it for?</label><input id="xTitle"></div>
+<div class="form-grid">
+<div class="field"><label for="xCategory">Category</label><select id="xCategory"></select></div>
+<div class="field"><label for="xAmount">Amount (৳)</label><input id="xAmount" type="number" min="1" step="any"></div>
+</div>
+<div class="form-grid">
+<div class="field"><label for="xVendor">Paid to / vendor</label><input id="xVendor"></div>
+<div class="field"><label for="xDate">Date</label><input id="xDate" type="date"></div>
+</div>
+<div class="form-grid">
+<div class="field"><label for="xMethod">Payment method</label><select id="xMethod">
+<option>Cash</option><option>Bank transfer</option><option>bKash</option><option>Nagad</option><option>Card</option></select></div>
+<div class="field"><label for="xStatus">Status</label><select id="xStatus">
+<option value="paid">Paid</option><option value="unpaid">To pay (bill)</option></select></div>
+</div>
+<div class="field" id="dueField" style="display:none"><label for="xDue">Bill due date</label><input id="xDue" type="date"></div>
+<div style="display:flex;gap:10px"><button class="btn btn-primary" type="submit">Save expense</button>
+<button class="btn btn-ghost" type="button" data-close="expModal">Cancel</button></div>
+</form></div></div>
+</main></div>
+<script src="app.js"></script><script src="app-pages.js"></script></body></html>
